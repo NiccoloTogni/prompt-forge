@@ -6,8 +6,8 @@ passed directly as a context_retriever or used as a starting point for custom lo
 
 Supported providers
 -------------------
-- ``"duckduckgo"``  — free, no API key (pip install "prompt-forge-ml[duckduckgo]")
-- ``"tavily"``      — best quality for RAG, free tier available
+- ``"duckduckgo"``  - free, no API key (pip install "prompt-forge-ml[duckduckgo]")
+- ``"tavily"``      - best quality for RAG, free tier available
                       (pip install "prompt-forge-ml[tavily]")
 
 Optional: query rewriting
@@ -28,7 +28,7 @@ _REWRITE_SYSTEM = (
     "You are a search query generator. "
     "Given an input text, output a single concise web search query (under 10 words) "
     "that would retrieve background information relevant to the input. "
-    "Output the query only — no explanation, no quotes."
+    "Output the query only - no explanation, no quotes."
 )
 
 
@@ -45,7 +45,7 @@ def _rewrite(query: str, llm: Any, max_input_chars: int = 1000) -> str:
         logger.debug("Query rewritten: %r → %r", query[:80], rewritten)
         return rewritten or query
     except Exception as exc:
-        logger.warning("Query rewriting failed: %s — using raw query.", exc)
+        logger.warning("Query rewriting failed: %s - using raw query.", exc)
         return query
 
 
@@ -83,7 +83,7 @@ class WebSearchRetriever:
         )
 
     Args:
-        provider:       Search backend — ``"duckduckgo"`` (free) or ``"tavily"``.
+        provider:       Search backend - ``"duckduckgo"`` (free) or ``"tavily"``.
         api_key:        API key for providers that require one (Tavily).
         num_results:    Number of results to fetch and include in the context.
         rewrite_query:  If True, use the LLM to distil a focused search query

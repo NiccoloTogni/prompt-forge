@@ -1,5 +1,5 @@
 """
-Project — the main entry point for the PromptForge library.
+Project - the main entry point for the PromptForge library.
 
 A Project ties together all components: storage, bundles, training, inference.
 It provides a high-level API for the full workflow.
@@ -169,7 +169,7 @@ class Project:
         This is saved as version 0 in the prompt store.
         """
         self._seed_prompt = prompt
-        # Always write version 0 — overwrite if it already exists so the store
+        # Always write version 0 - overwrite if it already exists so the store
         # stays in sync with the config (prevents drift on repeated calls).
         existing = self.store.get_prompt_version(0)
         if existing is None or existing.metadata.get("is_seed"):
@@ -256,15 +256,15 @@ class Project:
 
         Args:
             train_bundles: Training examples. Defaults to all loaded examples
-                           (``project.bundles``). Pass an explicit subset — e.g. the
-                           output of ``train_val_split`` — to keep validation examples
+                           (``project.bundles``). Pass an explicit subset - e.g. the
+                           output of ``train_val_split`` - to keep validation examples
                            out of the optimizer's view.
             val_bundles: Validation examples used for scoring. When provided,
                          ``patience`` and ``min_improvement`` become effective.
             test_bundles: Held-out examples evaluated exactly once on the final
                           prompt, after training ends. The loop hill-climbs on
                           the validation score, so only a set it never sees gives
-                          an unbiased generalization estimate — reported as
+                          an unbiased generalization estimate - reported as
                           ``TrainingReport.test_score``. Use ``train_val_test_split``
                           to produce the three sets.
             config: Full training configuration. Use ``TrainingConfig`` to control
@@ -272,7 +272,7 @@ class Project:
                     temperatures, and more. Defaults to ``TrainingConfig()`` (all defaults).
             eval_strategy: Evaluator instance or string shortcut
                           ("exact_match", "json_fields", "similarity", "llm_judge", "none").
-                          Pass None or "none" to disable evaluation — training always runs
+                          Pass None or "none" to disable evaluation - training always runs
                           max_iterations; min_improvement and patience are ignored.
             batch_strategy: Batch selection strategy. Defaults to
                             FailurePriorityBatchStrategy when an evaluator is
@@ -352,7 +352,7 @@ class Project:
         """
         Compress the current (or specified) prompt by merging redundant rules.
 
-        Explicit, user-initiated operation — never called automatically during
+        Explicit, user-initiated operation - never called automatically during
         training. Call when the prompt has grown unwieldy, then continue training
         from the consolidated baseline.
 
@@ -364,7 +364,7 @@ class Project:
         Args:
             version: Prompt version to consolidate. Defaults to the latest.
             val_bundles: Validation examples to re-score the consolidated prompt
-                         on — ideally the same set used during training.
+                         on - ideally the same set used during training.
             eval_strategy: Evaluator used for re-scoring (same shortcuts as
                            ``train``). Only used when val_bundles is passed.
             val_max_tokens: Token budget per batch eval call.

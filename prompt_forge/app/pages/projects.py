@@ -1,4 +1,4 @@
-"""Projects page — create, open, and manage projects."""
+"""Projects page - create, open, and manage projects."""
 
 from __future__ import annotations
 

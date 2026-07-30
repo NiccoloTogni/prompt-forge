@@ -1,4 +1,4 @@
-"""Context & Prompt page — seed prompt, domain context, output schema."""
+"""Context & Prompt page - seed prompt, domain context, output schema."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def show() -> None:
                 st.success("Seed prompt saved as v0.")
             else:
                 project._save_config()
-                st.success("Seed prompt updated (not re-saved as version — training already exists).")
+                st.success("Seed prompt updated (not re-saved as version - training already exists).")
 
     st.divider()
 

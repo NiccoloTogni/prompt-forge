@@ -21,7 +21,7 @@ OUTPUT DATA
 Heating rate: 300 °C/hour (loaded)
 Temperature uniformity: ±5 °C within working zone (per AMS 2750F Class 2)
 Cycle throughput: 3 loads/day (depending on recipe)
-Noise: 55 dB(A) — primarily from cooling fans
+Noise: 55 dB(A) - primarily from cooling fans
 
 CERTIFICATIONS
 CE, EN 746-1 (industrial thermoprocessing equipment), AMS 2750F (pyrometry), NADCAP accredited process

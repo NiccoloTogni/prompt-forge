@@ -1,6 +1,6 @@
 """
 Tests for WebSearchRetriever.
-Provider calls are fully mocked — no network access required.
+Provider calls are fully mocked - no network access required.
 """
 
 import sys

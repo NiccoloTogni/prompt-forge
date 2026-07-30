@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "prompt-forge-ml"
 version = "0.1.0"
-description = "Iterative, example-based prompt optimization — no fine-tuning required"
+description = "Iterative, example-based prompt optimization - no fine-tuning required"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -31,7 +31,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
-dependencies = []  # Core has zero dependencies — LLM client is user-provided
+dependencies = []  # Core has zero dependencies - LLM client is user-provided
 
 [project.urls]
 Homepage = "https://github.com/NiccoloTogni/prompt-forge"

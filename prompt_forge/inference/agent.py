@@ -1,12 +1,12 @@
 """
-Inference Agent — uses the trained prompt to perform tasks.
+Inference Agent - uses the trained prompt to perform tasks.
 
 This is the production-facing component. It loads a versioned prompt
 and uses it to process new inputs.
 
 Batch inference:
-    run_batch() — production batch over file/text inputs, single LLM call (chunked if needed)
-    run_bundle_batch() — training/eval batch over ExampleBundle objects, single LLM call
+    run_batch() - production batch over file/text inputs, single LLM call (chunked if needed)
+    run_bundle_batch() - training/eval batch over ExampleBundle objects, single LLM call
 """
 
 from __future__ import annotations
@@ -222,7 +222,7 @@ class InferenceAgent:
 
         Returns:
             list[str] when output_schema is None.
-            list[dict] when output_schema is set — each element is a parsed JSON object,
+            list[dict] when output_schema is set - each element is a parsed JSON object,
             equivalent to calling run() on each input individually.
         """
         user_contents = []
@@ -258,7 +258,7 @@ class InferenceAgent:
         Run batch inference on ExampleBundles in a single LLM call (chunked if needed).
 
         Intended for training/evaluation pipelines. Always returns plain strings
-        (code fences stripped) — the evaluator handles output parsing.
+        (code fences stripped) - the evaluator handles output parsing.
 
         Args:
             bundles: List of ExampleBundle objects.
@@ -292,10 +292,10 @@ class InferenceAgent:
         if not user_contents:
             return []
 
-        # Native file content: can't XML-wrap binary parts — run per-input, optionally concurrent
+        # Native file content: can't XML-wrap binary parts - run per-input, optionally concurrent
         if any(_has_file_parts(c) for c in user_contents):
             logger.info(
-                "Batch inference: %d inputs contain native file parts — running %s",
+                "Batch inference: %d inputs contain native file parts - running %s",
                 len(user_contents),
                 f"concurrently (max_workers={self.max_workers})" if self.max_workers else "sequentially",
             )
@@ -304,7 +304,7 @@ class InferenceAgent:
             return [self._post_process(self._call_single(self._build_system(), c).text)
                     for c in user_contents]
 
-        # All-text path — use existing batch / chunked logic.
+        # All-text path - use existing batch / chunked logic.
         # Safe cast: file-part content already handled above; remaining items are str.
         from typing import cast
         text_contents = cast(list[str], user_contents)
@@ -550,7 +550,7 @@ class InferenceAgent:
                 raise ValueError("Provide one of: input_text, input_file, or input_files")
             return "\n\n".join(parts)
 
-        # Native-file path — pass files directly as content parts
+        # Native-file path - pass files directly as content parts
         multimodal: list[TextPart | FilePart] = []
         if retrieved_context:
             multimodal.append(TextPart(text=f"<retrieved_context>\n{retrieved_context}\n</retrieved_context>"))

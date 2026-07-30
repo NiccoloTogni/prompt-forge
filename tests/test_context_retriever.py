@@ -46,7 +46,7 @@ def make_bundle(tmp_path: Path, name: str = "b") -> ExampleBundle:
     return ExampleBundle(bundle_id=name, files={"input": p})
 
 
-# ── No retriever — baseline unchanged ────────────────────────────────────────
+# ── No retriever - baseline unchanged ────────────────────────────────────────
 
 def test_no_retriever_run(tmp_path):
     llm = CapturingLLM()

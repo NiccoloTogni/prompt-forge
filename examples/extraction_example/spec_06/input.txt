@@ -18,7 +18,7 @@ Height above rail: 2,200 mm
 Crane dead weight: 32 tonnes
 
 Operating environment
-Temperature: -10°C — +50°C
+Temperature: -10°C - +50°C
 
 Performance
 Hoist speed: 8 m/min
@@ -27,7 +27,7 @@ Noise during operation: 74 dB(A)
 
 Safety
 CE marked per Machinery Directive
-EN 15011 (cranes — bridge and gantry cranes)
-EN 13135 (cranes — safety — design)
+EN 15011 (cranes - bridge and gantry cranes)
+EN 13135 (cranes - safety - design)
 
 Service every 2,500 hours. Warranty 2 years on structural, 1 year on electrical.

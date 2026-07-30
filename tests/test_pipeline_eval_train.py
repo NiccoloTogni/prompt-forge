@@ -1,5 +1,5 @@
 """
-Tests for TrainingConfig.eval_train — optional train-batch scoring.
+Tests for TrainingConfig.eval_train - optional train-batch scoring.
 """
 
 from pathlib import Path
@@ -135,7 +135,7 @@ def test_train_example_scores_none_when_flag_off(tmp_path):
 
 def test_aggregate_issues_empty_when_no_issues(tmp_path):
     report = _run_pipeline(tmp_path, eval_train=False)
-    # Default mock LLM returns no issues tag — all_issues will be empty
+    # Default mock LLM returns no issues tag - all_issues will be empty
     llm = _make_llm()
     assert report.aggregate_issues(llm) == ""
 

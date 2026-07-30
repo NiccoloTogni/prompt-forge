@@ -102,7 +102,7 @@ Each element in `inputs` is a dict with keys matching `run()` parameters. Return
 
 ### `run_bundle(bundle) → str`
 
-Run inference on a single `ExampleBundle`. Output roles are excluded from the input. Always returns a plain string (code fences stripped) — intended for training/evaluation pipelines.
+Run inference on a single `ExampleBundle`. Output roles are excluded from the input. Always returns a plain string (code fences stripped) - intended for training/evaluation pipelines.
 
 ### `run_bundle_batch(bundles, max_tokens=None) → list[str]`
 
@@ -112,7 +112,7 @@ Run batch inference on a list of `ExampleBundle` objects. Same chunking and fall
 
 ## Context retrieval
 
-The `context_retriever` hook enables RAG and web search patterns. It is called before every inference call and its return value is injected as `<retrieved_context>…</retrieved_context>` at the start of the user message — kept separate from `<additional_context>` (the `extra_context` parameter).
+The `context_retriever` hook enables RAG and web search patterns. It is called before every inference call and its return value is injected as `<retrieved_context>…</retrieved_context>` at the start of the user message - kept separate from `<additional_context>` (the `extra_context` parameter).
 
 ```python
 def my_retriever(query: str, llm) -> str:
@@ -132,7 +132,7 @@ The query passed to the retriever is derived from the input:
 - For `run(input_files=...)`: text content of all files joined with a space. Falls back to path strings for files that cannot be loaded.
 - For `run_bundle(...)`: text extracted from all input roles.
 
-Retriever exceptions are caught and logged as warnings — a failed retrieval never aborts inference. Empty strings returned by the retriever are silently ignored.
+Retriever exceptions are caught and logged as warnings - a failed retrieval never aborts inference. Empty strings returned by the retriever are silently ignored.
 
 **Training consistency:** pass the same retriever to `TrainingConfig.context_retriever` so the eval agent during training sees the same distribution as the production agent.
 
@@ -174,7 +174,7 @@ result = agent.run(input_file="invoice.pdf")
 
 The agent adds a JSON-enforcement suffix to the system prompt and parses the response with `json.loads` (stripping markdown code fences first). Raises `ValueError` on parse failure.
 
-**Note on trained prompts:** when you train with `TrainingConfig(output_schema=...)`, the optimizer is instructed to embed JSON formatting rules directly inside the prompt text. This means a trained prompt is self-contained — you can copy it into any platform (OpenAI playground, LangChain, etc.) without needing `InferenceAgent` to add anything. Setting `output_schema` on `InferenceAgent` is useful for the strict parsing guarantee, but is not required for the model to produce JSON.
+**Note on trained prompts:** when you train with `TrainingConfig(output_schema=...)`, the optimizer is instructed to embed JSON formatting rules directly inside the prompt text. This means a trained prompt is self-contained - you can copy it into any platform (OpenAI playground, LangChain, etc.) without needing `InferenceAgent` to add anything. Setting `output_schema` on `InferenceAgent` is useful for the strict parsing guarantee, but is not required for the model to produce JSON.
 
 ---
 

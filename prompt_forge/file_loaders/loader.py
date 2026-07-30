@@ -80,7 +80,7 @@ def _ocr_page(page) -> str:
     try:
         import pytesseract
     except ImportError:
-        return "[OCR unavailable — install pytesseract and Pillow]"
+        return "[OCR unavailable - install pytesseract and Pillow]"
 
     img = page.to_image(resolution=300).original
     return pytesseract.image_to_string(img)
@@ -126,7 +126,7 @@ def _load_image(path: Path) -> str:
         import pytesseract
         from PIL import Image
     except ImportError:
-        return f"[Image file: {path.name} — install pytesseract + Pillow for OCR]"
+        return f"[Image file: {path.name} - install pytesseract + Pillow for OCR]"
 
     img = Image.open(path)
     return pytesseract.image_to_string(img)

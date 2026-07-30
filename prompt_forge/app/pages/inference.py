@@ -1,4 +1,4 @@
-"""Inference page — run the trained prompt on new inputs."""
+"""Inference page - run the trained prompt on new inputs."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Training page — configure, launch, and monitor training."""
+"""Training page - configure, launch, and monitor training."""
 
 from __future__ import annotations
 
@@ -123,7 +123,7 @@ def _render_log():
 
 
 def _render_report(report):
-    st.success(f"Training complete — final version: **v{report.final_version}**")
+    st.success(f"Training complete - final version: **v{report.final_version}**")
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Iterations", len(report.iterations))

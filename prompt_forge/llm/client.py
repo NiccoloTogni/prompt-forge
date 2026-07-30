@@ -28,7 +28,7 @@ class FilePart:
     A file content part inside a multimodal message.
 
     The LLM client implementation decides how to deliver the file to its
-    provider — base64 inline, pre-uploaded file ID, URL, etc.
+    provider - base64 inline, pre-uploaded file ID, URL, etc.
 
     Args:
         path: Path to the file on disk.
@@ -44,7 +44,7 @@ class FilePart:
     type: str = "file"
 
 
-# Type alias for message content — str for text-only, list for multimodal.
+# Type alias for message content - str for text-only, list for multimodal.
 MessageContent = str | list[TextPart | FilePart]
 
 
@@ -63,7 +63,7 @@ class LLMClient(Protocol):
 
     For text-only use cases, ``content`` is always a plain string and no
     special handling is needed. For native file support (PDFs, images, etc.),
-    ``content`` may be a list of ``TextPart`` and ``FilePart`` objects — the
+    ``content`` may be a list of ``TextPart`` and ``FilePart`` objects - the
     client implementation is responsible for mapping these to its provider's
     multimodal format.
 

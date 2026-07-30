@@ -1,5 +1,5 @@
 """
-LLM response cache — a drop-in wrapper around any LLMClient.
+LLM response cache - a drop-in wrapper around any LLMClient.
 
 Usage::
 
@@ -15,7 +15,7 @@ The cache key is a SHA-256 hash of the serialised messages and kwargs.
 FilePart content is hashed by file bytes, not path, so stale hits after
 file updates are not possible.
 
-Token usage for cache hits is reported as zero — the call costs nothing.
+Token usage for cache hits is reported as zero - the call costs nothing.
 """
 
 from __future__ import annotations
@@ -66,14 +66,14 @@ class CachedLLM:
     Transparent cache wrapper around any LLMClient.
 
     Identical inputs always return the cached response without a network call.
-    Implements the LLMClient protocol — pass it anywhere an LLMClient is accepted.
+    Implements the LLMClient protocol - pass it anywhere an LLMClient is accepted.
 
     Args:
         llm: The underlying LLMClient to wrap.
         cache: A dict-like object used as the cache store. Defaults to an
                in-memory dict (cleared when the process exits). Pass a
-               persistent store — e.g. ``diskcache.Cache(".llm_cache")`` or
-               a Redis client — to retain the cache across runs.
+               persistent store - e.g. ``diskcache.Cache(".llm_cache")`` or
+               a Redis client - to retain the cache across runs.
     """
 
     def __init__(self, llm: LLMClient, cache: Any = None):
@@ -88,7 +88,7 @@ class CachedLLM:
             cached = self._cache[key]
             self.hits += 1
             logger.debug("Cache hit  (hits=%d misses=%d)", self.hits, self.misses)
-            # Return zero usage — a cache hit costs no tokens.
+            # Return zero usage - a cache hit costs no tokens.
             return LLMResponse(text=cached, usage={"input_tokens": 0, "output_tokens": 0})
         except KeyError:
             pass

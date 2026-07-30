@@ -1,4 +1,4 @@
-"""PromptForge web UI — powered by Streamlit.
+"""PromptForge web UI - powered by Streamlit.
 
 Install:
     pip install prompt-forge-ml[app]

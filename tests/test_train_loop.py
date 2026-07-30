@@ -122,7 +122,7 @@ def test_test_score_none_without_test_bundles(tmp_path):
 def test_test_set_evaluated_exactly_once(tmp_path):
     evaluator = ScriptedEvaluator([0.5])
     report = _run(tmp_path, evaluator, with_test=True, max_iterations=3, patience=10)
-    # 1 baseline + 3 candidates + 1 final test eval — the test set never
+    # 1 baseline + 3 candidates + 1 final test eval - the test set never
     # enters the per-iteration loop
     assert evaluator.calls == 5
     assert len(report.iterations) == 3
@@ -165,7 +165,7 @@ def test_refinement_recommended_when_test_score_low(tmp_path):
 
 def test_flat_plateau_triggers_early_stop(tmp_path):
     # Constant score: ties are accepted (min_improvement=0) but must not reset
-    # patience — training stops after `patience` iterations, not max_iterations.
+    # patience - training stops after `patience` iterations, not max_iterations.
     evaluator = ScriptedEvaluator([0.5])
     report = _run(tmp_path, evaluator, max_iterations=10, patience=2)
     assert len(report.iterations) == 2
@@ -193,7 +193,7 @@ def test_rejections_still_count_toward_patience(tmp_path):
 def test_baseline_evaluated_once_and_reused(tmp_path):
     evaluator = ScriptedEvaluator([0.5, 0.3, 0.3])
     report = _run(tmp_path, evaluator, max_iterations=10, patience=2)
-    # 1 baseline + 1 candidate per iteration — the baseline is never re-scored
+    # 1 baseline + 1 candidate per iteration - the baseline is never re-scored
     assert evaluator.calls == 1 + len(report.iterations)
     # The reused baseline score is reported unchanged in later iterations
     assert report.iterations[0].score_before == 0.5
@@ -235,7 +235,7 @@ def test_detected_schema_merges_across_batches(tmp_path):
     r1 = opt.optimize("seed", [b1])
     assert set(r1.output_schema["properties"]) == {"a"}
 
-    # A later batch reveals a field the first batch didn't cover — the schema
+    # A later batch reveals a field the first batch didn't cover - the schema
     # must pick it up instead of staying frozen on the first detection
     r2 = opt.optimize("seed", [b2])
     assert set(r2.output_schema["properties"]) == {"a", "b"}
@@ -286,7 +286,7 @@ def test_broken_val_bundle_excluded_from_mean(tmp_path):
         val_bundles=[val_ok, val_broken],
         config=TrainingConfig(max_iterations=1, native_files=False),
     )
-    # If "broken" had been scored as 0 the mean would be 0.5 — exclusion keeps it at 1.0
+    # If "broken" had been scored as 0 the mean would be 0.5 - exclusion keeps it at 1.0
     assert report.iterations[0].score_before == 1.0
     assert set(report.iterations[0].val_example_scores) == {"v"}
 

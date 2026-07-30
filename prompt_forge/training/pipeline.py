@@ -1,5 +1,5 @@
 """
-Training Pipeline — orchestrates the full incremental training loop.
+Training Pipeline - orchestrates the full incremental training loop.
 
 The pipeline coordinates:
     1. Batch selection
@@ -8,7 +8,7 @@ The pipeline coordinates:
     4. Versioning
     5. Logging
 
-It supports resumption — if training is interrupted, it picks up where
+It supports resumption - if training is interrupted, it picks up where
 it left off using the stored training state.
 """
 
@@ -60,7 +60,7 @@ class TrainingConfig:
     max_retries: int = 3                  # Retries per failed LLM call (optimizer + eval agent)
     retry_delay: float = 1.0             # Initial retry wait in seconds (doubles each attempt)
     max_workers: int | None = None       # Concurrent LLM calls for per-input batch fallback (None = serial)
-    context_retriever: "Callable[[str, Any], str] | None" = None  # Retriever used by the eval agent — must match production
+    context_retriever: "Callable[[str, Any], str] | None" = None  # Retriever used by the eval agent - must match production
     eval_train: bool = False             # Also evaluate the new prompt on the training batch (costs extra tokens)
 
 
@@ -115,7 +115,7 @@ class TrainingReport:
         Returns an empty string if no issues were recorded.
 
         Args:
-            llm: Any LLMClient — the same client used for training is fine.
+            llm: Any LLMClient - the same client used for training is fine.
 
         Returns:
             A concise bullet-point summary of recurring root causes, or ``""``
@@ -136,7 +136,7 @@ class TrainingReport:
                     "flagged by a prompt optimizer across multiple training iterations. "
                     "Identify the distinct recurring root causes and present them as a "
                     "concise bullet-point list ranked by frequency (most recurring first). "
-                    "Merge semantically identical issues. Be specific and actionable — "
+                    "Merge semantically identical issues. Be specific and actionable - "
                     "each bullet should clearly describe what training data is missing "
                     "or what gap remains unresolved."
                 ),
@@ -158,7 +158,7 @@ class TrainingPipeline:
     """
     Orchestrates the incremental prompt training loop.
 
-    Holds infrastructure only — training and validation data are passed to train().
+    Holds infrastructure only - training and validation data are passed to train().
 
     Usage:
         pipeline = TrainingPipeline(
@@ -262,9 +262,9 @@ class TrainingPipeline:
             _train_list = list(train_bundles)
 
         if not _train_list:
-            raise RuntimeError("train_bundles is empty — provide at least one training example.")
+            raise RuntimeError("train_bundles is empty - provide at least one training example.")
 
-        # Build the eval agent once — reused across all iterations (prompt_text is updated per eval)
+        # Build the eval agent once - reused across all iterations (prompt_text is updated per eval)
         llm_kwargs = {}
         if config.inference_temperature is not None:
             llm_kwargs["temperature"] = config.inference_temperature
@@ -284,7 +284,7 @@ class TrainingPipeline:
         self.optimizer.retry_delay = config.retry_delay
         no_improvement_count = 0
         _failed_batch_ids: list[str] = []  # IDs from the last non-improving batch
-        # Cached val eval of the current prompt — computed once, then reused
+        # Cached val eval of the current prompt - computed once, then reused
         # until a new prompt is accepted. Halves eval cost vs re-scoring the
         # baseline every iteration, and keeps accept/reject comparisons against
         # a stable baseline instead of a freshly-sampled (noisy) one.
@@ -319,12 +319,12 @@ class TrainingPipeline:
 
         if self.evaluator is not None and not _val_list:
             logger.warning(
-                "An evaluator is set but no val_bundles were provided — "
+                "An evaluator is set but no val_bundles were provided - "
                 "evaluation will be skipped. Pass val_bundles to enable scoring."
             )
         if self.evaluator is None and _test_list:
             logger.warning(
-                "test_bundles were provided but no evaluator is set — "
+                "test_bundles were provided but no evaluator is set - "
                 "the final test evaluation will be skipped."
             )
 
@@ -357,7 +357,7 @@ class TrainingPipeline:
             logger.info(f"Selected batch: {batch_ids}")
 
             # 2. Evaluate current prompt (optional, for scoring).
-            #    Reuses the cached result — the current prompt was either scored
+            #    Reuses the cached result - the current prompt was either scored
             #    at iteration 1 or is the accepted candidate of a previous
             #    iteration, whose eval we already have.
             score_before = None
@@ -398,7 +398,7 @@ class TrainingPipeline:
             # 4. Evaluate new prompt
             score_after = None
             improved = False
-            made_progress = True  # strict val gain — drives the patience counter
+            made_progress = True  # strict val gain - drives the patience counter
             new_eval_result = None
             if self.evaluator is not None and _val_list:
                 new_eval_result = self._evaluate_prompt(opt_result.new_prompt, _val_list, config.val_max_tokens)
@@ -412,7 +412,7 @@ class TrainingPipeline:
                 )
                 logger.info(f"Score after: {score_after:.3f} ({'improved' if improved else 'not improved'})")
             else:
-                # No evaluator — always accept and run all iterations
+                # No evaluator - always accept and run all iterations
                 improved = True
 
             # 4b. Evaluate new prompt on training batch (optional, disabled by default)
@@ -509,14 +509,14 @@ class TrainingPipeline:
                 break
 
         logger.info(f"\nTraining complete. Final version: {current_version}")
-        # Score of the prompt actually kept — not of the last candidate, which
+        # Score of the prompt actually kept - not of the last candidate, which
         # may have been rejected.
         if current_eval_result is not None:
             final_score = current_eval_result.mean_score
         else:
             final_score = results[-1].score_after if results else None
 
-        # One-shot held-out test evaluation — runs outside the accept/reject
+        # One-shot held-out test evaluation - runs outside the accept/reject
         # loop, so the score is not inflated by hill-climbing on the val set.
         test_score = None
         test_example_scores = None
@@ -551,7 +551,7 @@ class TrainingPipeline:
         """
         Compress the current (or specified) prompt by merging redundant rules.
 
-        This is an explicit, user-initiated operation — it is never called
+        This is an explicit, user-initiated operation - it is never called
         automatically during training. Call it when you decide the prompt has
         grown unwieldy, then continue training from the consolidated baseline.
 
@@ -559,7 +559,7 @@ class TrainingPipeline:
         so the history stays honest.
 
         Consolidation is lossy: pass ``val_bundles`` (with an evaluator set on
-        the pipeline) to re-score the consolidated prompt immediately — a score
+        the pipeline) to re-score the consolidated prompt immediately - a score
         drop means the compression lost coverage. Without ``val_bundles`` the
         new version inherits the source's ``eval_score``, which describes the
         prompt *before* compression.
@@ -591,7 +591,7 @@ class TrainingPipeline:
         result = self.optimizer.consolidate(source.prompt_text)
         self._total_tokens += self._count_tokens(result.usage)
 
-        # Re-score the consolidated prompt when possible — consolidation is
+        # Re-score the consolidated prompt when possible - consolidation is
         # lossy, and inheriting the source's score would hide any coverage loss.
         new_score = source.eval_score
         eval_details = None
@@ -624,7 +624,7 @@ class TrainingPipeline:
                     logger.info(f"Consolidated prompt re-scored: {new_score:.3f}")
         elif val_bundles is not None:
             logger.warning(
-                "val_bundles passed to consolidate() but no evaluator is set — "
+                "val_bundles passed to consolidate() but no evaluator is set - "
                 "re-scoring skipped; the new version inherits the source's score."
             )
 
@@ -666,7 +666,7 @@ class TrainingPipeline:
 
         Bundles whose expected output cannot be loaded are excluded from the
         batch (before inference, so no tokens are wasted on them) rather than
-        scored as 0 — a broken example must not silently drag the mean down.
+        scored as 0 - a broken example must not silently drag the mean down.
         Raises RuntimeError if no bundle is evaluable at all.
 
         Uses InferenceAgent.run_bundle_batch (single LLM call) by default.
@@ -690,7 +690,7 @@ class TrainingPipeline:
                 evaluable.append((bundle, expected))
             except Exception as e:
                 logger.warning(
-                    f"Excluding {bundle.bundle_id} from evaluation — "
+                    f"Excluding {bundle.bundle_id} from evaluation - "
                     f"failed to load its expected output: {e}"
                 )
                 skipped.append(bundle.bundle_id)
@@ -703,7 +703,7 @@ class TrainingPipeline:
             )
         if skipped:
             logger.warning(
-                f"Evaluating {len(evaluable)}/{len(val_bundles)} examples — "
+                f"Evaluating {len(evaluable)}/{len(val_bundles)} examples - "
                 f"excluded due to load failures: {skipped}"
             )
 

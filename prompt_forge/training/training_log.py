@@ -1,5 +1,5 @@
 """
-Training Log — compact memory of what was learned across iterations.
+Training Log - compact memory of what was learned across iterations.
 
 The training log travels with the prompt. When the optimizer sees a new
 batch of examples, it also sees the log of all previous learnings. This
@@ -37,7 +37,7 @@ class TrainingLog:
     """
     Manages the cumulative training log.
 
-    The log is designed to stay compact — it summarizes what was learned
+    The log is designed to stay compact - it summarizes what was learned
     rather than storing raw examples. This lets it fit in context alongside
     the prompt and new examples.
     """

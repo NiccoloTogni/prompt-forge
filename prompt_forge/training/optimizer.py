@@ -1,5 +1,5 @@
 """
-Prompt Optimizer — the "Prompt Engineering Agent".
+Prompt Optimizer - the "Prompt Engineering Agent".
 
 This is the heart of the library. It takes:
     - The current prompt
@@ -82,7 +82,7 @@ class PromptOptimizer:
         self.token_estimator = token_estimator or (lambda text: len(text) // TOKEN_CHARS_PER_TOKEN)
         self.max_retries = max_retries
         self.retry_delay = retry_delay
-        self._detected_schema: dict | None = None  # accumulated across batches — keys merged on every optimize() call
+        self._detected_schema: dict | None = None  # accumulated across batches - keys merged on every optimize() call
 
     def optimize(
         self,
@@ -97,7 +97,7 @@ class PromptOptimizer:
         Produce an improved prompt based on examples and feedback.
 
         A single LLM call returns the optimized prompt, a learnings summary,
-        and a list of outstanding issues — all parsed from a structured XML response.
+        and a list of outstanding issues - all parsed from a structured XML response.
 
         Args:
             current_prompt: The current system prompt to improve.
@@ -198,7 +198,7 @@ class PromptOptimizer:
 
         new_prompt = extract("optimized_prompt")
         if not new_prompt:
-            # Model didn't follow the format — treat the whole response as the prompt
+            # Model didn't follow the format - treat the whole response as the prompt
             logger.warning(
                 "Optimizer response missing <optimized_prompt> tag. "
                 "Using full response as prompt. Consider reviewing your optimizer_prompt."
@@ -219,7 +219,7 @@ class PromptOptimizer:
         return self.token_estimator(text)
 
     def _render_example(self, example: ExampleBundle) -> str:
-        """Render a single example bundle's content (no header — caller adds it)."""
+        """Render a single example bundle's content (no header - caller adds it)."""
         parts = []
         try:
             contents = example.load_contents(self.file_loader)
@@ -408,7 +408,7 @@ class PromptOptimizer:
 
         Preserves all distinct coverage while reducing length. Call this explicitly
         via ``TrainingPipeline.consolidate()`` or ``Project.consolidate()`` when you
-        decide the prompt has grown unwieldy — it is never triggered automatically.
+        decide the prompt has grown unwieldy - it is never triggered automatically.
 
         Returns:
             OptimizerResult with the consolidated prompt (learnings/issues are empty).
@@ -424,7 +424,7 @@ class PromptOptimizer:
         )
         consolidated = response.text.strip()
         if not consolidated:
-            logger.warning("Consolidation returned empty response — keeping original prompt.")
+            logger.warning("Consolidation returned empty response - keeping original prompt.")
             consolidated = prompt
         return OptimizerResult(
             new_prompt=consolidated,

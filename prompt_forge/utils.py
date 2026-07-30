@@ -33,7 +33,7 @@ def train_val_split(
         seed: Random seed for reproducibility.
 
     Returns:
-        (train_collection, val_collection) — two BundleCollection objects sharing
+        (train_collection, val_collection) - two BundleCollection objects sharing
         the same schema and loader.
 
     Example:
@@ -68,7 +68,7 @@ def train_val_test_split(
     Split a BundleCollection into training, validation, and test sets.
 
     The training loop accepts or rejects each candidate prompt based on its
-    validation score — it hill-climbs on the val set, so the final val score is
+    validation score - it hill-climbs on the val set, so the final val score is
     optimistically biased. The test set is meant to be passed as ``test_bundles``
     to ``train()``: it is evaluated exactly once, on the final prompt, and gives
     an unbiased estimate of generalization.
@@ -82,7 +82,7 @@ def train_val_test_split(
         seed: Random seed for reproducibility.
 
     Returns:
-        (train_collection, val_collection, test_collection) — three
+        (train_collection, val_collection, test_collection) - three
         BundleCollection objects sharing the same schema and loader.
 
     Example:

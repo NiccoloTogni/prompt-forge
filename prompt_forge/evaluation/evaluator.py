@@ -48,7 +48,7 @@ class BatchEvalResult:
     mean_score: float
     pass_rate: float
     individual_results: list[EvalResult]
-    example_ids: list[str]           # Parallel to individual_results — bundle_id per example
+    example_ids: list[str]           # Parallel to individual_results - bundle_id per example
     failed_examples: list[dict]      # Bundle IDs + feedback for failures only
 
     @property
@@ -401,7 +401,7 @@ class LLMJudgeEvaluator(Evaluator):
 
     The LLM is prompted to score accuracy and explain discrepancies.
 
-    The judge call runs at temperature 0 by default — its score decides which
+    The judge call runs at temperature 0 by default - its score decides which
     prompt versions are accepted, so it must be as deterministic as the model
     allows. Consider passing a *different* LLM than the one used for inference:
     a model judging its own outputs is subject to self-preference bias.
@@ -462,12 +462,12 @@ Respond in this exact JSON format (no other text):
         parsed = self._parse_judge_response(response.text)
 
         if parsed is None:
-            # Re-ask once with a stricter instruction — a format slip must not
+            # Re-ask once with a stricter instruction - a format slip must not
             # silently score the example as 0.
             retry_prompt = (
                 judge_prompt
                 + "\n\nIMPORTANT: your previous reply could not be parsed. "
-                "Respond with ONLY the JSON object — no prose, no code fences."
+                "Respond with ONLY the JSON object - no prose, no code fences."
             )
             response = self._call_judge(retry_prompt)
             parsed = self._parse_judge_response(response.text)

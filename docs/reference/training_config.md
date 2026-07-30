@@ -40,7 +40,7 @@ config = TrainingConfig(
 | `retry_delay` | `float` | `1.0` | Initial retry wait in seconds. Doubles each attempt (exponential backoff). |
 | `max_workers` | `int \| None` | `None` | Concurrent LLM calls during per-input batch fallback. `None` = serial. |
 | `context_retriever` | `Callable \| None` | `None` | Retriever used by the eval agent. Should match the production agent's retriever for training/eval distribution consistency. |
-| `eval_train` | `bool` | `False` | Also evaluate the new prompt on the training batch (accepted iterations only). Costs extra tokens — disabled by default. |
+| `eval_train` | `bool` | `False` | Also evaluate the new prompt on the training batch (accepted iterations only). Costs extra tokens - disabled by default. |
 
 ---
 
@@ -85,7 +85,7 @@ Raises `RuntimeError` if:
 
 ### `consolidate(version=None) → PromptVersion`
 
-Compress the current (or a specific) prompt by merging redundant rules. This is an explicit, user-triggered operation — **never called automatically**. The consolidated prompt is saved as a new version with `metadata["consolidation"] = True`.
+Compress the current (or a specific) prompt by merging redundant rules. This is an explicit, user-triggered operation - **never called automatically**. The consolidated prompt is saved as a new version with `metadata["consolidation"] = True`.
 
 ```python
 # After training has grown the prompt unwieldy
@@ -122,7 +122,7 @@ Result of a single training iteration. Returned in `TrainingReport.iterations`.
 
 ## TrainingReport
 
-Returned by `TrainingPipeline.train()`. Iterable — `for r in report` yields `IterationResult`.
+Returned by `TrainingPipeline.train()`. Iterable - `for r in report` yields `IterationResult`.
 
 ### Fields
 
@@ -187,11 +187,11 @@ Training logs a warning and stops early when `max_total_tokens` is reached.
 
 - **No evaluator:** when `evaluator=None`, the pipeline accepts all optimizer suggestions, runs all `max_iterations`, and ignores `patience`, `min_improvement`, and validation scoring. Useful when you want to run a fixed number of optimization passes without automated scoring.
 - **Baseline eval reuse:** the current prompt's val score is computed once and reused until a new prompt is accepted (the accepted candidate's eval becomes the new baseline). This halves eval cost per iteration and keeps accept/reject comparisons against a stable baseline instead of a freshly-sampled, noisy one.
-- **Held-out test set:** pass `test_bundles` to `train()` to get `TrainingReport.test_score` — a single evaluation of the final prompt on data the loop never used for any decision. Because acceptance hill-climbs on the val score, `final_score` is optimistically biased; report `test_score`. Use `train_val_test_split` to produce the three sets.
-- **Schema auto-detection:** when no `output_schema` is set, the optimizer samples expected outputs on every batch and merges newly-seen top-level fields into the detected schema — it is not frozen on the first batch. Set `output_schema` explicitly to bypass detection entirely.
-- **Broken examples in evaluation:** a val/test bundle whose expected output cannot be loaded is excluded from the batch (before inference, so no tokens are spent on it) and listed in a warning — it is *not* scored as 0, which would silently drag the mean down. If no bundle in the set is evaluable, training raises `RuntimeError` instead of reporting a meaningless score.
+- **Held-out test set:** pass `test_bundles` to `train()` to get `TrainingReport.test_score` - a single evaluation of the final prompt on data the loop never used for any decision. Because acceptance hill-climbs on the val score, `final_score` is optimistically biased; report `test_score`. Use `train_val_test_split` to produce the three sets.
+- **Schema auto-detection:** when no `output_schema` is set, the optimizer samples expected outputs on every batch and merges newly-seen top-level fields into the detected schema - it is not frozen on the first batch. Set `output_schema` explicitly to bypass detection entirely.
+- **Broken examples in evaluation:** a val/test bundle whose expected output cannot be loaded is excluded from the batch (before inference, so no tokens are spent on it) and listed in a warning - it is *not* scored as 0, which would silently drag the mean down. If no bundle in the set is evaluable, training raises `RuntimeError` instead of reporting a meaningless score.
 - **No val set:** when `evaluator` is set but `val_bundles` is empty, a warning is logged and evaluation is skipped. The prompt is accepted unconditionally (same as no-evaluator mode).
 - **Resumption:** `auto_save=True` (default) writes training state after each iteration. If training is interrupted, the next call to `train()` on the same pipeline instance will detect and log the restored state. The training log provides context to the optimizer so it avoids repeating the same changes.
-- **Consolidation timing:** consolidate after a plateau (several iterations without improvement) or when the prompt exceeds a character count you're comfortable with. Consolidation does not reset training history — the optimizer still has access to prior learnings. Pass `val_bundles` to `consolidate()` to re-score the compressed prompt immediately — consolidation is lossy and a score drop means coverage was lost; without re-scoring the new version inherits the pre-compression score.
-- **Default batch strategy:** `FailurePriorityBatchStrategy` when an evaluator is active — the batch from a rejected iteration is retried (mixed with unseen examples) in the next one. Without an evaluator, `RandomBatchStrategy`. Both are seeded with `config.seed` when going through `Project.train`.
+- **Consolidation timing:** consolidate after a plateau (several iterations without improvement) or when the prompt exceeds a character count you're comfortable with. Consolidation does not reset training history - the optimizer still has access to prior learnings. Pass `val_bundles` to `consolidate()` to re-score the compressed prompt immediately - consolidation is lossy and a score drop means coverage was lost; without re-scoring the new version inherits the pre-compression score.
+- **Default batch strategy:** `FailurePriorityBatchStrategy` when an evaluator is active - the batch from a rejected iteration is retried (mixed with unseen examples) in the next one. Without an evaluator, `RandomBatchStrategy`. Both are seeded with `config.seed` when going through `Project.train`.
 - **Resumption numbering:** a resumed run continues iteration numbering from the restored training log (`max_iterations` counts iterations of the current run), so the history the optimizer sees never contains duplicate iteration numbers.

@@ -1,4 +1,4 @@
-"""Interactive refinement page — chat-based human-in-the-loop prompt editing."""
+"""Interactive refinement page - chat-based human-in-the-loop prompt editing."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ human's feedback precisely.
 CRITICAL RULES:
 - Preserve ALL existing rules in the current prompt unless the feedback
   explicitly says a rule is wrong.
-- Only ADD or REFINE based on the feedback — do not remove things not mentioned.
+- Only ADD or REFINE based on the feedback - do not remove things not mentioned.
 - Be specific: translate vague feedback into concrete, unambiguous rules.
 
 Respond with ONLY the improved system prompt text, nothing else.

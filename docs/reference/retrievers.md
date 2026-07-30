@@ -8,7 +8,7 @@ Context retrievers are callables that fetch relevant background information befo
 Callable[[query: str, llm: LLMClient], str]
 ```
 
-Any function or callable object with this signature can be used as a `context_retriever`. Exceptions are caught by `InferenceAgent` and logged as warnings — a failed retrieval never aborts inference.
+Any function or callable object with this signature can be used as a `context_retriever`. Exceptions are caught by `InferenceAgent` and logged as warnings - a failed retrieval never aborts inference.
 
 ---
 
@@ -133,7 +133,7 @@ retriever = WebSearchRetriever(provider="tavily", api_key="tvly-...")
 # Production agent
 agent = InferenceAgent(llm=llm, prompt_text="...", context_retriever=retriever)
 
-# Training — pass the retriever to the config
+# Training - pass the retriever to the config
 report = pipeline.train(
     train_bundles,
     val_bundles=val_bundles,
@@ -178,4 +178,4 @@ but prioritise the information in the input over web results.
 
 - **Query derivation:** for `run(input_text=...)`, the raw input text is the query. For file inputs, the file's text content is extracted via the file loader and used as the query (path string used as fallback if loading fails). For bundle inputs, text is extracted from all input roles. In all cases, `rewrite_query=True` can further distil the query before searching.
 - **Empty results:** if the retriever returns an empty string, no `<retrieved_context>` tag is added to the message.
-- **Caching with retrieval:** when using `CachedLLM`, cache keys include the full message content — including `<retrieved_context>`. If the retriever returns different results across calls (e.g. due to changing web content), the cache will miss. To make retrieval deterministic for caching, use a static knowledge base rather than live web search.
+- **Caching with retrieval:** when using `CachedLLM`, cache keys include the full message content - including `<retrieved_context>`. If the retriever returns different results across calls (e.g. due to changing web content), the cache will miss. To make retrieval deterministic for caching, use a static knowledge base rather than live web search.

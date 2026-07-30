@@ -1,5 +1,5 @@
 """
-Batch strategies — how to select examples for each training iteration.
+Batch strategies - how to select examples for each training iteration.
 
 The strategy determines which examples are shown to the optimizer in each
 iteration. Good strategies maximize learning per iteration.
@@ -32,7 +32,7 @@ class BatchStrategy(ABC):
             batch_size: Number of examples to select.
             used_ids: IDs of bundles already used in previous iterations.
             failed_ids: IDs from the training batch of the most recent rejected
-                        iteration — the candidate prompt learned from them did
+                        iteration - the candidate prompt learned from them did
                         not improve the validation score, so they are worth
                         retrying.
 
@@ -86,7 +86,7 @@ class FailurePriorityBatchStrategy(BatchStrategy):
 
     Mixes them with unseen examples to balance fixing known issues with
     discovering new patterns. With no failures pending it behaves like
-    RandomBatchStrategy (unseen first, then seen) — which makes it a safe
+    RandomBatchStrategy (unseen first, then seen) - which makes it a safe
     default whenever an evaluator is active.
     """
 

@@ -70,12 +70,12 @@ Cache hits return `usage={"input_tokens": 0, "output_tokens": 0}`. This means:
 ## Persistent backends
 
 ```python
-# diskcache — disk-backed, fast, supports TTL
+# diskcache - disk-backed, fast, supports TTL
 import diskcache
 cache = diskcache.Cache(".llm_cache", expire=3600)  # 1-hour TTL
 cached_llm = CachedLLM(my_llm, cache=cache)
 
-# shelve — stdlib, no extra dependencies
+# shelve - stdlib, no extra dependencies
 import shelve
 cache = shelve.open(".llm_cache")
 cached_llm = CachedLLM(my_llm, cache=cache)
@@ -95,6 +95,6 @@ cached_llm = CachedLLM(my_llm, cache=cache)
 
 ## Design notes
 
-- `CachedLLM` only caches `complete()` calls — it has no knowledge of streaming or other methods.
+- `CachedLLM` only caches `complete()` calls - it has no knowledge of streaming or other methods.
 - The cache is **not** thread-safe by default when using a plain `dict`. For concurrent inference (`max_workers > 1`), use `diskcache.Cache` or another thread-safe backend.
-- Only `response.text` is cached — metadata like model version or latency is not preserved in cached responses.
+- Only `response.text` is cached - metadata like model version or latency is not preserved in cached responses.

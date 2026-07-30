@@ -1,4 +1,4 @@
-"""Settings page — Azure OpenAI credentials and global config."""
+"""Settings page - Azure OpenAI credentials and global config."""
 
 from __future__ import annotations
 

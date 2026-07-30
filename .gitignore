@@ -47,7 +47,7 @@ MANIFEST
 # macOS
 .DS_Store
 
-# Project data — ignore generated project directories
+# Project data - ignore generated project directories
 # (users will have their own project dirs with trained prompts)
 *.db
 *.sqlite

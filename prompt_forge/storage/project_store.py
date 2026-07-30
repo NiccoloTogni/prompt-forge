@@ -4,7 +4,7 @@ Project storage backends.
 Implementations:
     - FileSystemStore: JSON files on disk (default, portable, git-friendly)
     - SQLAlchemyStore: Any SQL database via a connection string (PostgreSQL,
-                       MySQL, Azure SQL, SQLite, etc.) — requires sqlalchemy extra.
+                       MySQL, Azure SQL, SQLite, etc.) - requires sqlalchemy extra.
     - SQLiteStore: Deprecated. Use SQLAlchemyStore("sqlite:///path/to/db") instead.
 """
 
@@ -119,8 +119,8 @@ class SQLAlchemyStore:
     """
     SQL-backed storage via SQLAlchemy.
 
-    Supports any database that SQLAlchemy supports — PostgreSQL, MySQL,
-    Azure SQL Server, SQLite, and more — via a standard connection string.
+    Supports any database that SQLAlchemy supports - PostgreSQL, MySQL,
+    Azure SQL Server, SQLite, and more - via a standard connection string.
 
     Requires the ``sqlalchemy`` extra:
         pip install "prompt-forge-ml[sqlalchemy]"

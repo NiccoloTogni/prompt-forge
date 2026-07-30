@@ -19,7 +19,7 @@ pip install "prompt-forge-ml[pdf] @ git+https://github.com/NiccoloTogni/prompt-f
 
 ---
 
-## Step 1 — Implement an LLM client
+## Step 1 - Implement an LLM client
 
 prompt-forge is provider-agnostic. Any class with a `complete()` method works:
 
@@ -36,7 +36,7 @@ class MyLLM:
         )
 ```
 
-**Azure OpenAI — Chat Completions (text only):**
+**Azure OpenAI - Chat Completions (text only):**
 
 ```python
 from openai import AzureOpenAI
@@ -69,7 +69,7 @@ llm = AzureClient(
 )
 ```
 
-**Azure OpenAI — Responses API (native PDF/image support):**
+**Azure OpenAI - Responses API (native PDF/image support):**
 
 ```python
 import base64
@@ -122,7 +122,7 @@ llm = AzureResponsesClient(
 
 ---
 
-## Step 2 — Prepare training data
+## Step 2 - Prepare training data
 
 Each example lives in its own subdirectory:
 
@@ -147,7 +147,7 @@ You need at least ~10 examples to get meaningful training signal. ~30+ is recomm
 
 ---
 
-## Step 3 — Set up a project
+## Step 3 - Set up a project
 
 ```python
 from prompt_forge import Project
@@ -163,7 +163,7 @@ project.set_context(
     "Extract: vendor name, total (EUR), invoice date, invoice number, line items."
 )
 
-# Seed prompt — can be very generic, the optimizer refines it
+# Seed prompt - can be very generic, the optimizer refines it
 project.set_seed_prompt(
     "You are a data extraction agent. Extract all relevant fields from "
     "the provided document and return them as structured JSON."
@@ -175,7 +175,7 @@ print(f"Loaded {project.num_examples} examples")
 
 ---
 
-## Step 4 — Train
+## Step 4 - Train
 
 Split examples into training, validation, and test sets, then run the loop:
 
@@ -189,7 +189,7 @@ train_bundles, val_bundles, test_bundles = train_val_test_split(
 report = project.train(
     train_bundles,
     val_bundles=val_bundles,
-    test_bundles=test_bundles,     # evaluated once at the end — unbiased score
+    test_bundles=test_bundles,     # evaluated once at the end - unbiased score
     eval_strategy="json_fields",   # field-by-field JSON comparison
     config=TrainingConfig(
         batch_size=5,       # examples per optimizer call
@@ -200,15 +200,15 @@ report = project.train(
 
 for r in report:
     status = "✓" if r.improved else "✗"
-    before = f"{r.score_before:.2f}" if r.score_before is not None else "—"
-    after  = f"{r.score_after:.2f}"  if r.score_after  is not None else "—"
+    before = f"{r.score_before:.2f}" if r.score_before is not None else "-"
+    after  = f"{r.score_after:.2f}"  if r.score_after  is not None else "-"
     print(f"Iter {r.iteration}: {before} → {after} {status}")
 
 print(f"\nFinal val score: {report.final_score:.2f} (version {report.final_version})")
 if report.test_score is not None:
     print(f"Held-out test score: {report.test_score:.2f}")  # the number to report
 
-# One LLM call — summarises recurring gaps across all iterations
+# One LLM call - summarises recurring gaps across all iterations
 # Tells you what training data to add for the next run
 summary = report.aggregate_issues(llm)
 if summary:
@@ -219,7 +219,7 @@ Training saves a new prompt version after each accepted iteration. If interrupte
 
 ---
 
-## Step 5 — Run inference
+## Step 5 - Run inference
 
 ```python
 agent = project.get_inference_agent()
@@ -239,7 +239,7 @@ agent = project.get_inference_agent(version=report.final_version)
 
 ### Why a test set?
 
-The training loop accepts or rejects each candidate prompt based on its validation score — it hill-climbs on the val set, so the final `report.final_score` is optimistically biased even with perfect train/val separation. The `test_bundles` you pass to `train()` are evaluated exactly once, on the final prompt, after the loop: `report.test_score` (with per-example detail in `report.test_example_scores`) is the honest generalization number, and it also drives `report.refinement_recommended` when present.
+The training loop accepts or rejects each candidate prompt based on its validation score - it hill-climbs on the val set, so the final `report.final_score` is optimistically biased even with perfect train/val separation. The `test_bundles` you pass to `train()` are evaluated exactly once, on the final prompt, after the loop: `report.test_score` (with per-example detail in `report.test_example_scores`) is the honest generalization number, and it also drives `report.refinement_recommended` when present.
 
 ### Speed up development with LLM caching
 
@@ -251,7 +251,7 @@ cached_llm = CachedLLM(llm, cache=diskcache.Cache(".llm_cache"))
 project = Project("invoice_extractor", llm=cached_llm)
 ```
 
-The validation set is re-evaluated every iteration — cache hit rates approach 100% quickly, so training costs drop significantly after the first run.
+The validation set is re-evaluated every iteration - cache hit rates approach 100% quickly, so training costs drop significantly after the first run.
 
 ### Consolidate a long prompt
 

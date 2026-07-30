@@ -291,7 +291,7 @@ def test_bundle_to_user_content_native_variadic_empty_list(tmp_path):
 
     content = llm.last_user_content
     file_parts = [x for x in content if isinstance(x, FilePart)]
-    # Only the mail file — empty list emits tags but no FilePart
+    # Only the mail file - empty list emits tags but no FilePart
     assert len(file_parts) == 1
 
 

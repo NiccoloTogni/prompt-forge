@@ -1,5 +1,5 @@
 """
-Example Bundles — generic containers for training data.
+Example Bundles - generic containers for training data.
 
 A bundle is a collection of files with named roles. The roles are defined
 by a BundleSchema that is project-specific.
@@ -63,7 +63,7 @@ class BundleSchema:
             if role in self.variadic_roles:
                 raw = bundle.files.get(role)
                 if raw is None:
-                    continue  # variadic role absent — OK
+                    continue  # variadic role absent - OK
                 file_list: list = raw if isinstance(raw, list) else [raw]
                 for p in file_list:
                     actual_ext = Path(p).suffix.lower()
@@ -104,7 +104,7 @@ class BundleSchema:
 @dataclasses.dataclass
 class ExampleBundle:
     """
-    A single training example — a collection of files with named roles.
+    A single training example - a collection of files with named roles.
 
     Attributes:
         bundle_id: Unique identifier for this bundle.

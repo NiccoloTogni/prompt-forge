@@ -1,8 +1,8 @@
 """
-APE — Automatic Prompt Engineering
+APE - Automatic Prompt Engineering
 
 A library for incrementally training system prompts from examples.
-Instead of updating model weights, APE updates prompts — producing
+Instead of updating model weights, APE updates prompts - producing
 human-readable, versionable, editable "learned knowledge".
 
 Quick Start:

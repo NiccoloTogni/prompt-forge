@@ -9,7 +9,7 @@ The SL-320 requires a 3-phase electrical supply at 400 V / 50 Hz with a power de
 
 Physical details: The machine footprint is 2,100 × 1,800 mm with a height of 2,200 mm. The net weight is listed at 3,200 kg.
 
-Environmental constraints — ambient temperature 15–35°C, humidity ≤60% to prevent condensation on guide elements.
+Environmental constraints - ambient temperature 15–35°C, humidity ≤60% to prevent condensation on guide elements.
 
 Performance:
   Wire feed rate: adjustable up to 15 m/min

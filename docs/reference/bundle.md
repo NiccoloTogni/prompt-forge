@@ -38,7 +38,7 @@ Serialization helpers for JSON round-trips.
 
 ### Role name conventions
 
-Role names containing `"expected"` or `"output"` (case-insensitive) are treated as **output roles** — they are excluded from inference inputs and used as ground truth by the evaluator. All other roles are input roles.
+Role names containing `"expected"` or `"output"` (case-insensitive) are treated as **output roles** - they are excluded from inference inputs and used as ground truth by the evaluator. All other roles are input roles.
 
 ---
 
@@ -185,7 +185,7 @@ bundle = ExampleBundle(
 )
 ```
 
-Variadic roles are optional during validation — a bundle with zero attachment files is valid.
+Variadic roles are optional during validation - a bundle with zero attachment files is valid.
 
 ---
 

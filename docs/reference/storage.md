@@ -1,6 +1,6 @@
 # Storage Reference
 
-Storage backends persist prompt versions and training state. The `ProjectStore` protocol defines the interface — any conforming class can be used.
+Storage backends persist prompt versions and training state. The `ProjectStore` protocol defines the interface - any conforming class can be used.
 
 ---
 
@@ -52,13 +52,13 @@ class ProjectStore(Protocol):
     def load_training_state(self) -> dict | None: ...
 ```
 
-Any class implementing these methods satisfies the protocol — you can use `isinstance(store, ProjectStore)` to check at runtime.
+Any class implementing these methods satisfies the protocol - you can use `isinstance(store, ProjectStore)` to check at runtime.
 
 ---
 
 ## FileSystemStore
 
-JSON files on disk. The default backend — portable, human-readable, git-friendly.
+JSON files on disk. The default backend - portable, human-readable, git-friendly.
 
 ```python
 from prompt_forge import FileSystemStore
@@ -97,7 +97,7 @@ Returns all versions sorted by version number ascending.
 
 ### Git integration
 
-The `prompts/` directory is plain JSON — commit it to track the prompt history alongside your code. The `training_state.json` file contains transient state (training log, token counter) and can be gitignored if you don't need resumption across machines.
+The `prompts/` directory is plain JSON - commit it to track the prompt history alongside your code. The `training_state.json` file contains transient state (training log, token counter) and can be gitignored if you don't need resumption across machines.
 
 ---
 
@@ -150,9 +150,9 @@ SQLAlchemyStore(
 
 Three tables are created automatically on first use (prefixed with `pf_` to avoid conflicts):
 
-- `pf_prompt_versions` — primary key `(project_name, version)`
-- `pf_project_config` — primary key `project_name`
-- `pf_training_state` — primary key `project_name`
+- `pf_prompt_versions` - primary key `(project_name, version)`
+- `pf_project_config` - primary key `project_name`
+- `pf_training_state` - primary key `project_name`
 
 ### Context manager
 

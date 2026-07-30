@@ -242,7 +242,7 @@ def test_bundle_to_user_content_excludes_output_role(tmp_path):
 
     content = llm.last_user_content
     assert isinstance(content, list)
-    # Only input file should appear — expected_output must be absent
+    # Only input file should appear - expected_output must be absent
     assert all(
         "expected_output" not in x.text
         for x in content if isinstance(x, TextPart)
@@ -250,7 +250,7 @@ def test_bundle_to_user_content_excludes_output_role(tmp_path):
 
 
 def test_bundle_files_with_string_paths(tmp_path):
-    """bundle.files values may be str — native path must handle both str and Path."""
+    """bundle.files values may be str - native path must handle both str and Path."""
     llm = CapturingLLM()
     agent = make_agent(llm, native_files=True)
 

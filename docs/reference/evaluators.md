@@ -83,7 +83,7 @@ Compare a single pair of actual vs expected strings. Must return an `EvalResult`
 
 #### `evaluate_batch(results) → BatchEvalResult`
 
-Evaluate a batch of `(bundle_id, actual, expected)` triples. Calls `evaluate()` for each and aggregates. Provided by the base class — you only need to implement `evaluate()`.
+Evaluate a batch of `(bundle_id, actual, expected)` triples. Calls `evaluate()` for each and aggregates. Provided by the base class - you only need to implement `evaluate()`.
 
 ---
 
@@ -150,7 +150,7 @@ Text similarity with three methods.
 ```python
 from prompt_forge import SimilarityEvaluator
 
-# Token F1 (default — no dependencies)
+# Token F1 (default - no dependencies)
 evaluator = SimilarityEvaluator(method="token", pass_threshold=0.75)
 
 # Character-level difflib
@@ -203,9 +203,9 @@ The LLM is prompted to return a JSON object:
 }
 ```
 
-Useful when the expected output is fuzzy (natural language tasks, paraphrasing). Adds LLM cost per evaluation call — consider using `SimilarityEvaluator(method="token")` for cheaper approximate scoring.
+Useful when the expected output is fuzzy (natural language tasks, paraphrasing). Adds LLM cost per evaluation call - consider using `SimilarityEvaluator(method="token")` for cheaper approximate scoring.
 
-The judge runs at **temperature 0** by default: its score decides which prompt versions are accepted, so it must be as deterministic as the model allows. Consider passing a **different LLM** than the one used for inference — a model judging its own outputs is subject to self-preference bias.
+The judge runs at **temperature 0** by default: its score decides which prompt versions are accepted, so it must be as deterministic as the model allows. Consider passing a **different LLM** than the one used for inference - a model judging its own outputs is subject to self-preference bias.
 
 ### Parameters
 
