@@ -5,7 +5,6 @@ Tests for TrainingConfig.eval_train - optional train-batch scoring.
 from pathlib import Path
 from unittest.mock import MagicMock
 
-import pytest
 
 from prompt_forge.bundle import ExampleBundle
 from prompt_forge.evaluation.evaluator import ExactMatchEvaluator

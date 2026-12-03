@@ -341,14 +341,14 @@ class InferenceAgent:
 
         if self.output_schema:
             format_instruction = (
-                f'Wrap each answer in <output id="N">…</output> tags where N matches '
-                f"the input id. Each answer must be a valid JSON object matching the "
-                f"required schema. Do not include any text outside the output tags."
+                'Wrap each answer in <output id="N">…</output> tags where N matches '
+                "the input id. Each answer must be a valid JSON object matching the "
+                "required schema. Do not include any text outside the output tags."
             )
         else:
             format_instruction = (
-                f'Wrap each answer in <output id="N">…</output> tags where N matches '
-                f"the input id. Do not include any text outside the output tags."
+                'Wrap each answer in <output id="N">…</output> tags where N matches '
+                "the input id. Do not include any text outside the output tags."
             )
 
         user_message = (

@@ -9,7 +9,7 @@ import pytest
 
 from prompt_forge.bundle import ExampleBundle
 from prompt_forge.inference.agent import InferenceAgent
-from prompt_forge.llm.client import LLMMessage, LLMResponse, FilePart, TextPart
+from prompt_forge.llm.client import LLMMessage, LLMResponse
 from prompt_forge.training.pipeline import TrainingConfig
 
 
@@ -145,9 +145,12 @@ def test_text_batch_still_uses_single_call(tmp_path):
         file_loader=get_default_loader(),
         max_workers=4,
     )
-    p0 = tmp_path / "x0.txt"; p0.write_text("a")
-    p1 = tmp_path / "x1.txt"; p1.write_text("b")
-    p2 = tmp_path / "x2.txt"; p2.write_text("c")
+    p0 = tmp_path / "x0.txt"
+    p0.write_text("a")
+    p1 = tmp_path / "x1.txt"
+    p1.write_text("b")
+    p2 = tmp_path / "x2.txt"
+    p2.write_text("c")
     bundles = [
         ExampleBundle(bundle_id="x0", files={"input": p0}),
         ExampleBundle(bundle_id="x1", files={"input": p1}),

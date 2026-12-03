@@ -2,14 +2,13 @@
 Tests for native file support in InferenceAgent and related helpers.
 """
 
-import json
 from pathlib import Path
 
 import pytest
 
 from prompt_forge.llm.client import LLMMessage, LLMResponse, TextPart, FilePart, MessageContent
 from prompt_forge.inference.agent import InferenceAgent, _infer_media_type, _has_file_parts
-from prompt_forge.bundle import ExampleBundle, BundleSchema
+from prompt_forge.bundle import ExampleBundle
 from prompt_forge.file_loaders import get_default_loader
 
 
@@ -183,7 +182,6 @@ def test_build_user_content_native_extra_context(tmp_path):
 # ── _build_user_content (native_files=False + explicit loader) ────────────────
 
 def test_build_user_content_text_extraction_explicit_loader(tmp_path):
-    from prompt_forge.file_loaders import get_default_loader
     llm = CapturingLLM()
     agent = make_agent(llm, native_files=False, file_loader=get_default_loader())
     p = tmp_path / "doc.txt"
@@ -287,7 +285,6 @@ def test_batch_falls_back_to_sequential_with_file_parts(tmp_path):
 
 
 def test_batch_uses_single_call_without_file_parts(tmp_path):
-    from prompt_forge.file_loaders import get_default_loader
     llm = CapturingLLM(response_text='<output id="1">r1</output><output id="2">r2</output><output id="3">r3</output>')
     agent = make_agent(llm, native_files=False, file_loader=get_default_loader())
 

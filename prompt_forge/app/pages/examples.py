@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import tempfile
 from pathlib import Path
 
 import streamlit as st
@@ -30,7 +29,7 @@ def show() -> None:
                 c1, c2 = st.columns(2)
                 role_name = c1.text_input(f"Role {i+1} name", key=f"rn_{i}",
                                           placeholder="input")
-                extension = c2.text_input(f"Extension", key=f"re_{i}",
+                extension = c2.text_input("Extension", key=f"re_{i}",
                                           placeholder=".txt")
                 if role_name and extension:
                     roles[role_name] = extension if extension.startswith(".") else f".{extension}"

@@ -9,8 +9,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from prompt_forge.retrievers import WebSearchRetriever, _rewrite, _format_results
-from prompt_forge.llm.client import LLMMessage, LLMResponse
+from prompt_forge.retrievers import WebSearchRetriever, _format_results
+from prompt_forge.llm.client import LLMResponse
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import tempfile
 from pathlib import Path
 
@@ -14,7 +13,7 @@ from prompt_forge.app.state import require_project, require_llm
 def show() -> None:
     st.header("Inference")
     project = require_project()
-    llm = require_llm()
+    require_llm()  # stops the page if no LLM is configured
 
     versions = project.list_versions()
     if not versions:
