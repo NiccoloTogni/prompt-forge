@@ -119,10 +119,10 @@ class WebSearchRetriever:
 
     def _duckduckgo(self, query: str) -> str:
         try:
-            from duckduckgo_search import DDGS
+            from ddgs import DDGS
         except ImportError:
             raise ImportError(
-                'duckduckgo-search is required for provider="duckduckgo". '
+                'ddgs is required for provider="duckduckgo". '
                 'Install it with: pip install "prompt-forge-ml[duckduckgo]"'
             )
         results = list(DDGS().text(query, max_results=self.num_results))
