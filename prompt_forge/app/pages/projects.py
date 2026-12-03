@@ -6,7 +6,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from prompt_forge.app.state import load_app_config, get_project, set_project, get_llm, require_llm
+from prompt_forge.app.state import load_app_config, get_project, set_project, get_llm
 
 
 def show() -> None:

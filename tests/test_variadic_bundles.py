@@ -5,7 +5,6 @@ and InferenceAgent._bundle_to_user_content.
 
 from pathlib import Path
 
-import pytest
 
 from prompt_forge.bundle import BundleSchema, ExampleBundle, BundleCollection
 from prompt_forge.llm.client import LLMMessage, LLMResponse, TextPart, FilePart, MessageContent

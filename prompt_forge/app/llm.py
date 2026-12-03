@@ -29,12 +29,17 @@ def build_llm():
                 self._deployment = cfg["azure_deployment"]
 
             def complete(self, messages: list, **kwargs) -> LLMResponse:
-                allowed = {"temperature", "max_tokens", "top_p",
+                allowed = {"temperature", "max_tokens", "max_completion_tokens", "top_p",
                            "frequency_penalty", "presence_penalty"}
+                params = {k: v for k, v in kwargs.items() if k in allowed}
+                # GPT-5 and o-series deployments reject the deprecated max_tokens;
+                # max_completion_tokens is accepted by all current chat models.
+                if "max_tokens" in params:
+                    params.setdefault("max_completion_tokens", params.pop("max_tokens"))
                 resp = self._client.chat.completions.create(
                     model=self._deployment,
                     messages=[{"role": m.role, "content": m.content} for m in messages],
-                    **{k: v for k, v in kwargs.items() if k in allowed},
+                    **params,
                 )
                 return LLMResponse(
                     text=resp.choices[0].message.content,

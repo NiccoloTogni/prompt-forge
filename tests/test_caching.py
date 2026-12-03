@@ -2,14 +2,11 @@
 Tests for CachedLLM.
 """
 
-import hashlib
-from pathlib import Path
 from unittest.mock import MagicMock
 
-import pytest
 
 from prompt_forge.caching import CachedLLM, _make_key
-from prompt_forge.llm.client import LLMMessage, LLMResponse, TextPart, FilePart
+from prompt_forge.llm.client import LLMMessage, LLMResponse, FilePart
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────

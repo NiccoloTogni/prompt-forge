@@ -10,7 +10,7 @@ from prompt_forge.inference.agent import InferenceAgent
 from prompt_forge.training.optimizer import PromptOptimizer
 from prompt_forge.training.pipeline import TrainingConfig
 from prompt_forge.training.prompt import DEFAULT_OPTIMIZER_PROMPT, DEFAULT_CONSOLIDATION_PROMPT
-from prompt_forge.llm.client import LLMResponse, LLMMessage
+from prompt_forge.llm.client import LLMResponse
 
 
 # ── call_with_retry ───────────────────────────────────────────────────────────
@@ -86,7 +86,6 @@ def test_inference_agent_default_max_retries():
 
 def _make_bundle(tmp_path, name="b"):
     from prompt_forge.bundle import ExampleBundle
-    from pathlib import Path
     p = tmp_path / f"{name}_input.txt"
     p.write_text("hello")
     ep = tmp_path / f"{name}_expected.txt"

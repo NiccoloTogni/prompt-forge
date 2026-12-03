@@ -4,11 +4,10 @@ Tests for the context_retriever hook on InferenceAgent and TrainingConfig.
 
 from pathlib import Path
 
-import pytest
 
 from prompt_forge.bundle import ExampleBundle
 from prompt_forge.inference.agent import InferenceAgent
-from prompt_forge.llm.client import LLMMessage, LLMResponse, TextPart, FilePart
+from prompt_forge.llm.client import LLMMessage, LLMResponse, TextPart
 from prompt_forge.file_loaders import get_default_loader
 from prompt_forge.training.pipeline import TrainingConfig
 
@@ -90,7 +89,8 @@ def test_retriever_injected_in_run_batch():
 
 def test_retriever_injected_in_run(tmp_path):
     llm = CapturingLLM()
-    retriever = lambda query, llm_client: "relevant snippet"
+    def retriever(query, llm_client):
+        return "relevant snippet"
     agent = make_agent(llm, retriever=retriever)
     agent.run(input_text="hi")
     assert "<retrieved_context>\nrelevant snippet\n</retrieved_context>" in llm.last_user_content
@@ -98,7 +98,8 @@ def test_retriever_injected_in_run(tmp_path):
 
 def test_retriever_injected_in_run_bundle(tmp_path):
     llm = CapturingLLM()
-    retriever = lambda query, llm_client: "bundle context"
+    def retriever(query, llm_client):
+        return "bundle context"
     agent = make_agent(llm, retriever=retriever)
     bundle = make_bundle(tmp_path)
     agent.run_bundle(bundle)
@@ -131,7 +132,8 @@ def test_retriever_injected_in_run_bundle_batch(tmp_path):
 def test_retriever_receives_input_text():
     received = []
     llm = CapturingLLM()
-    retriever = lambda query, llm_client: received.append(query) or ""
+    def retriever(query, llm_client):
+        return received.append(query) or ""
     agent = make_agent(llm, retriever=retriever)
     agent.run(input_text="search me")
     assert received == ["search me"]
@@ -140,7 +142,8 @@ def test_retriever_receives_input_text():
 def test_retriever_receives_bundle_text(tmp_path):
     received = []
     llm = CapturingLLM()
-    retriever = lambda query, llm_client: received.append(query) or ""
+    def retriever(query, llm_client):
+        return received.append(query) or ""
     agent = make_agent(llm, retriever=retriever)
     bundle = make_bundle(tmp_path)
     agent.run_bundle(bundle)
@@ -152,7 +155,8 @@ def test_retriever_receives_input_file_text(tmp_path):
     p.write_text("document contents for retrieval")
     received = []
     llm = CapturingLLM()
-    retriever = lambda query, llm_client: received.append(query) or ""
+    def retriever(query, llm_client):
+        return received.append(query) or ""
     agent = make_agent(llm, retriever=retriever)
     agent.run(input_file=p)
     assert "document contents for retrieval" in received[0]
@@ -163,7 +167,8 @@ def test_retriever_receives_input_files_text(tmp_path):
     (tmp_path / "b.txt").write_text("file B text")
     received = []
     llm = CapturingLLM()
-    retriever = lambda query, llm_client: received.append(query) or ""
+    def retriever(query, llm_client):
+        return received.append(query) or ""
     agent = make_agent(llm, retriever=retriever)
     agent.run(input_files={"role_a": tmp_path / "a.txt", "role_b": tmp_path / "b.txt"})
     assert "file A text" in received[0]
@@ -187,7 +192,8 @@ def test_retriever_exception_does_not_propagate():
 
 def test_retriever_merges_with_extra_context():
     llm = CapturingLLM()
-    retriever = lambda query, llm_client: "retrieved"
+    def retriever(query, llm_client):
+        return "retrieved"
     agent = make_agent(llm, retriever=retriever)
     agent.run(input_text="hi", extra_context="user hint")
     content = llm.last_user_content
@@ -202,7 +208,8 @@ def test_training_config_context_retriever_default():
 
 
 def test_training_config_context_retriever_set():
-    retriever = lambda q, llm: "ctx"
+    def retriever(q, llm):
+        return "ctx"
     config = TrainingConfig(context_retriever=retriever)
     assert config.context_retriever is retriever
 
@@ -234,7 +241,8 @@ def test_eval_agent_receives_context_retriever(tmp_path):
     ))
 
     # One training bundle and one val bundle (text files)
-    (tmp_path / "t").mkdir(); (tmp_path / "v").mkdir()
+    (tmp_path / "t").mkdir()
+    (tmp_path / "v").mkdir()
     (tmp_path / "t" / "t_input.txt").write_text("train input")
     (tmp_path / "t" / "t_expected_output.txt").write_text("train out")
     (tmp_path / "v" / "v_input.txt").write_text("val input")
@@ -279,7 +287,8 @@ def test_retriever_injected_native_bundle(tmp_path):
     bundle = ExampleBundle(bundle_id="b", files={"input": p})
 
     llm = CapturingLLM()
-    retriever = lambda query, llm_client: "native context"
+    def retriever(query, llm_client):
+        return "native context"
     agent = InferenceAgent(
         llm=llm,
         prompt_text="sys",
