@@ -146,23 +146,19 @@ Serialization helpers.
 
 ## Train/val/test splits
 
-`BundleCollection.bundles` returns a plain list, so standard Python is sufficient:
+Use `train_val_test_split` and pass the test set to `train()` - it is evaluated exactly once, on the final prompt:
 
 ```python
-from prompt_forge.training.pipeline import train_val_split
+from prompt_forge import train_val_test_split
 
-all_bundles = collection.bundles
-# First split: hold out 20% as test
-trainval, test = train_val_split(all_bundles, val_ratio=0.2, seed=42)
-# Second split: hold out 20% of remaining as val
-train, val = train_val_split(trainval, val_ratio=0.2, seed=42)
+# project.bundles is the project's BundleCollection
+train, val, test = train_val_test_split(project.bundles, val_ratio=0.2, test_ratio=0.2, seed=42)
 
-report = pipeline.train(train, val_bundles=val, ...)
-# Evaluate final prompt on test (never seen during training)
-agent = InferenceAgent.from_store(llm, store)
+report = project.train(train, val_bundles=val, test_bundles=test, ...)
+print(report.test_score)  # unbiased: the test set never drives accept/reject
 ```
 
-`train_val_split` is a helper in `prompt_forge.training.pipeline`.
+Both helpers take a `BundleCollection` and return `BundleCollection` objects that share its schema and loader. Use `train_val_split` for a two-way split when you don't need a held-out test set. Both are importable from `prompt_forge` (defined in `prompt_forge.utils`).
 
 ---
 
