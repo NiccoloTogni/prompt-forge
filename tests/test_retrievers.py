@@ -35,12 +35,12 @@ TAVILY_RESPONSE = {
 
 
 def _mock_ddg(results=DDG_RESULTS):
-    """Patch duckduckgo_search so no real network call is made."""
-    ddg_mod = ModuleType("duckduckgo_search")
+    """Patch ddgs so no real network call is made."""
+    ddg_mod = ModuleType("ddgs")
     ddgs_instance = MagicMock()
     ddgs_instance.text.return_value = results
     ddg_mod.DDGS = MagicMock(return_value=ddgs_instance)
-    return patch.dict(sys.modules, {"duckduckgo_search": ddg_mod}), ddgs_instance
+    return patch.dict(sys.modules, {"ddgs": ddg_mod}), ddgs_instance
 
 
 def _mock_tavily(response=TAVILY_RESPONSE):
@@ -94,9 +94,9 @@ def test_duckduckgo_empty_results_returns_empty_string():
 
 
 def test_duckduckgo_missing_package_raises_import_error():
-    with patch.dict(sys.modules, {"duckduckgo_search": None}):
+    with patch.dict(sys.modules, {"ddgs": None}):
         r = WebSearchRetriever(provider="duckduckgo")
-        with pytest.raises(ImportError, match="duckduckgo-search"):
+        with pytest.raises(ImportError, match="ddgs"):
             r("query", MagicMock())
 
 
