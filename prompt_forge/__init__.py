@@ -20,7 +20,7 @@ Quick Start:
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .project import Project
 from .utils import train_val_split, train_val_test_split
