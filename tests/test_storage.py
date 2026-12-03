@@ -39,7 +39,8 @@ def fs_store(tmp_path):
 
 @pytest.fixture
 def sa_store():
-    return SQLAlchemyStore("sqlite://")
+    with SQLAlchemyStore("sqlite://") as store:
+        yield store
 
 
 # ── PromptVersion ─────────────────────────────────────────────────────────────
@@ -85,7 +86,8 @@ def store(request, tmp_path):
     if request.param == "fs":
         yield FileSystemStore(tmp_path / "project")
     else:
-        yield SQLAlchemyStore("sqlite://")
+        with SQLAlchemyStore("sqlite://") as sa:
+            yield sa
 
 
 def test_get_latest_prompt_empty(store):
@@ -222,11 +224,12 @@ def test_sqlalchemy_context_manager():
 
 def test_sqlalchemy_project_name_isolation():
     """Two projects in the same DB must not see each other's data."""
-    store_a = SQLAlchemyStore("sqlite:///file:pf_test?mode=memory&cache=shared&uri=true", project_name="project_a")
-    store_b = SQLAlchemyStore("sqlite:///file:pf_test?mode=memory&cache=shared&uri=true", project_name="project_b")
-    store_a.save_prompt_version(make_version(version=1, prompt_text="from A"))
-    assert store_b.get_prompt_version(1) is None
-    assert store_b.list_versions() == []
+    url = "sqlite:///file:pf_test?mode=memory&cache=shared&uri=true"
+    with SQLAlchemyStore(url, project_name="project_a") as store_a, \
+            SQLAlchemyStore(url, project_name="project_b") as store_b:
+        store_a.save_prompt_version(make_version(version=1, prompt_text="from A"))
+        assert store_b.get_prompt_version(1) is None
+        assert store_b.list_versions() == []
 
 
 @pytest.mark.parametrize("url", [
@@ -245,18 +248,19 @@ def test_sqlalchemy_in_memory_urls_use_static_pool(url):
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         store = SQLAlchemyStore(url)
-    assert isinstance(store._engine.pool, StaticPool)
-    store.save_prompt_version(make_version(version=1))
-    assert store.get_prompt_version(1) is not None
+    with store:
+        assert isinstance(store._engine.pool, StaticPool)
+        store.save_prompt_version(make_version(version=1))
+        assert store.get_prompt_version(1) is not None
 
 
 def test_sqlalchemy_idempotent_schema_init(tmp_path):
     """Creating two stores against the same SQLite file should not raise."""
     db = f"sqlite:///{tmp_path / 'test.db'}"
-    s1 = SQLAlchemyStore(db)
-    s1.save_prompt_version(make_version(version=1))
-    s2 = SQLAlchemyStore(db)
-    assert s2.get_prompt_version(1) is not None
+    with SQLAlchemyStore(db) as s1:
+        s1.save_prompt_version(make_version(version=1))
+        with SQLAlchemyStore(db) as s2:
+            assert s2.get_prompt_version(1) is not None
 
 
 # ── SQLiteStore deprecation ───────────────────────────────────────────────────
