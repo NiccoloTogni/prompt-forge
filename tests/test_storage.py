@@ -229,6 +229,27 @@ def test_sqlalchemy_project_name_isolation():
     assert store_b.list_versions() == []
 
 
+@pytest.mark.parametrize("url", [
+    "sqlite://",
+    "sqlite:///:memory:",
+    "sqlite:///file:pf_pool_test?mode=memory&cache=shared&uri=true",
+])
+def test_sqlalchemy_in_memory_urls_use_static_pool(url):
+    """Every in-memory SQLite form gets an explicit StaticPool.
+
+    Leaving the pool to SQLAlchemy is deprecated for mode=memory URLs in 2.1
+    (it will switch to QueuePool) and would lose data between calls.
+    """
+    from sqlalchemy.pool import StaticPool
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        store = SQLAlchemyStore(url)
+    assert isinstance(store._engine.pool, StaticPool)
+    store.save_prompt_version(make_version(version=1))
+    assert store.get_prompt_version(1) is not None
+
+
 def test_sqlalchemy_idempotent_schema_init(tmp_path):
     """Creating two stores against the same SQLite file should not raise."""
     db = f"sqlite:///{tmp_path / 'test.db'}"

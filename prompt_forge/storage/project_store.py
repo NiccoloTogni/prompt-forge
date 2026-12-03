@@ -157,6 +157,7 @@ class SQLAlchemyStore:
     ):
         try:
             from sqlalchemy import create_engine, text
+            from sqlalchemy.engine import make_url
             from sqlalchemy.pool import StaticPool
         except ImportError:
             raise ImportError(
@@ -167,8 +168,13 @@ class SQLAlchemyStore:
         self._project_name = project_name
         self._text = text
 
-        # SQLite in-memory needs a shared connection pool to persist across calls
-        if connection_string == "sqlite://" and "connect_args" not in engine_kwargs:
+        # In-memory SQLite needs one shared connection (StaticPool) or data vanishes
+        # between calls. Set it explicitly for every in-memory form: SQLAlchemy 2.1
+        # deprecates picking the pool from a mode=memory URL.
+        url = make_url(connection_string)
+        if url.get_backend_name() == "sqlite" and (
+            url.database in (None, "", ":memory:") or url.query.get("mode") == "memory"
+        ):
             engine_kwargs.setdefault("poolclass", StaticPool)
             engine_kwargs.setdefault("connect_args", {"check_same_thread": False})
 
