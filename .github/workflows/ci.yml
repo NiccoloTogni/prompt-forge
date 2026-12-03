@@ -6,6 +6,14 @@ on:
   pull_request:
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1  # no floating major tags since v8
+      - name: Ruff
+        run: uv run --extra dev ruff check prompt_forge tests
+
   test:
     runs-on: ubuntu-latest
     strategy:
